@@ -1,7 +1,7 @@
-SmartPantry es un sistema diseñado para... (agrega aquí una o dos oraciones explicando brevemente de qué trata la aplicación, por ejemplo: gestionar el inventario de una despensa en el hogar, registrar ingresos y consumos de productos, etc.).
+# SmartPantry - Documentación del Proyecto
 
-## Documentación del Proyecto
-En esta Wiki encontrarás la documentación técnica inicial de nuestro sistema:
+¡Bienvenidos a la Wiki oficial de **SmartPantry**! Este espacio documenta el diseño conceptual, la arquitectura y el modelo de dominio correspondientes al Trabajo Práctico Integrador de la materia Desarrollo de Software (UTN FRCU).
 
-* *[Modelo de Dominio]():* Contiene las operaciones principales, el diagrama conceptual de clases, Aggregates e invariantes.
-* *[Arquitectura y Despliegue]():* Detalla la arquitectura monolítica en capas adoptada, junto con los diagramas de componentes y despliegue.
+## Secciones del Sistema
+- [Modelo de dominio](./Modelo-de-dominio): Operaciones principales, diagrama conceptual de clases, Aggregates e invariantes.
+- [Arquitectura y despliegue](./Arquitectura-y-despliegue): Descripción del monolito en capas (ABP Application Layered), diagrama de componentes y diagrama de despliegue.
