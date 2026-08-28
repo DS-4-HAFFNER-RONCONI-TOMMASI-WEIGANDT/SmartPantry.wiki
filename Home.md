@@ -3,5 +3,5 @@ SmartPantry es un sistema diseñado para... (agrega aquí una o dos oraciones ex
 ## Documentación del Proyecto
 En esta Wiki encontrarás la documentación técnica inicial de nuestro sistema:
 
-* *[Modelo de dominio]():* Contiene las operaciones principales, el diagrama conceptual de clases, Aggregates e invariantes.
-* *[Arquitectura y despliegue]():* Detalla la arquitectura monolítica en capas adoptada, junto con los diagramas de componentes y despliegue.
+* *[Modelo de Dominio]():* Contiene las operaciones principales, el diagrama conceptual de clases, Aggregates e invariantes.
+* *[Arquitectura y Despliegue]():* Detalla la arquitectura monolítica en capas adoptada, junto con los diagramas de componentes y despliegue.
