@@ -66,3 +66,18 @@ classDiagram
     Pantry "1" *-- "*" PantryItem : contiene
     PantryItem "1" *-- "1" Quantity : tiene
     PantryItem "*" --> "1" Product : referencia a
+
+
+
+
+
+
+
+No se identificó un Domain Service necesario en este modelo inicial.
+
+Invariantes
+El valor numérico de una cantidad no puede ser negativo.
+
+Un ítem activo no puede estar duplicado dentro de la misma despensa si tiene exactamente el mismo producto y la misma fecha de vencimiento; sus cantidades deben sumarse.
+
+Solamente el usuario propietario puede modificar los ítems de su despensa.
