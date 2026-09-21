@@ -67,12 +67,13 @@ classDiagram
     PantryItem "1" *-- "1" Quantity : tiene
     PantryItem "*" --> "1" Product : referencia a
 ```
-No se identificó un Domain Service necesario en este modelo inicial.
+Se identificó un Domain Service, ProductManager, que garantiza que no existan dos productos con el mismo código de barras. Esta regla requiere consultar el repositorio, por lo que no puede residir en el Aggregate Product.
 
 ## Invariantes
 1. El valor numérico de una cantidad no puede ser negativo.
 2. Un ítem activo no puede estar duplicado dentro de la misma despensa si tiene exactamente el mismo producto y la misma fecha de vencimiento; sus cantidades deben sumarse.
 3. Solamente el usuario propietario puede modificar los ítems de su despensa.
+4. No puede haber dos productos con el mismo código de barras.
 
 
 
