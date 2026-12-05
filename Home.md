@@ -5,3 +5,5 @@
 ## Secciones del Sistema
 - [Modelo de dominio](./Modelo-de-dominio): Operaciones principales, diagrama conceptual de clases, Aggregates e invariantes.
 - [Arquitectura y despliegue](./Arquitectura-y-despliegue): Descripción del monolito en capas (ABP Application Layered), diagrama de componentes y diagrama de despliegue.
+- [Preferencias alimentarias (RF-03)](Preferencias-alimentarias-(RF-03))
+- [Regla de advertencias por preferencias (RF-12)](Regla-de-advertencias-por-preferencias-(RF-12))
