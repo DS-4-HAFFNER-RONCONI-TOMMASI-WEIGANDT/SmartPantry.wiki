@@ -7,3 +7,4 @@
 - [Arquitectura y despliegue](./Arquitectura-y-despliegue): Descripción del monolito en capas (ABP Application Layered), diagrama de componentes y diagrama de despliegue.
 - [Preferencias alimentarias (RF-03)](Preferencias-alimentarias-(RF‐03)): Alérgenos e ingredientes que vigila cada usuario, reglas de validación y endpoints.
 - [Regla de advertencias por preferencias (RF-12)](Regla-de-advertencias-por-preferencias-(RF‐12)): Cómo se decide si un producto coincide con las preferencias, estados posibles y criterios.
+- [[Perfil de usuario (RF-02)]]: Nombre y correo en la pantalla de cuenta de ABP, y foto de perfil por URL.
