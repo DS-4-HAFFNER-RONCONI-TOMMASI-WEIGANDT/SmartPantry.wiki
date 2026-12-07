@@ -49,3 +49,12 @@ Si un producto está en la despensa de algún usuario, no se puede borrar. Antes
 ## Límites conocidos
 
 - Un nombre del proveedor de más de 150 caracteres, o una marca de más de 100, se rechaza en el dominio y la llamada falla. Es muy raro en Open Food Facts y se dejó documentado en lugar de agregar una regla de recorte que nadie pidió.
+
+## Guardar y agregar desde el detalle externo (RF-08, RF-10)
+
+- En el detalle de un producto de Open Food Facts hay dos acciones: **"Guardar producto"** y **"Agregar a mi despensa"**.
+- **"Agregar a mi despensa"** abre un modal reutilizable (`products/add-to-pantry`) con cantidad, unidad y vencimiento opcionales, reutilizando las mismas validaciones que la edición de Mi despensa (`pantry-item.validators.ts`).
+- Si el producto todavía no estaba guardado en el catálogo interno, el modal lo guarda primero (`saveFromExternal`) y después crea el ítem (`PantryItemService.create`): un ítem de despensa siempre apunta a un producto guardado (RF-10).
+- Si el proveedor no devuelve el producto (no encontrado, límite de consultas o servicio no disponible), se avisa el motivo mediante una notificación y no se crea ningún ítem.
+- Después de agregar el ítem, la pantalla muestra el enlace **"Ver Mi despensa"** (`/pantry`), ya que `ToasterService` de ABP no admite enlaces dentro de la notificación.
+- Si el proveedor no informa el nombre del producto, el título del modal muestra el código de barras sin inventar valores (RF-09).
