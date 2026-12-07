@@ -1,0 +1,51 @@
+
+Esta página documenta cómo se guardan en el catálogo interno los productos que se encuentran en Open Food Facts, y las decisiones de diseño que se tomaron.
+
+## Qué se guarda
+
+Además de código de barras, nombre y marca, cada producto puede guardar estos datos externos (todos opcionales):
+
+| Dato | Cómo se guarda |
+|---|---|
+| Imagen | URL (`ImageUrl`) |
+| Categorías | Texto con valores separados por coma; la API las devuelve como lista |
+| Ingredientes | Texto (`IngredientsText`) |
+| Alérgenos | Etiquetas canónicas (por ejemplo `en:gluten`) separadas por coma; la API las devuelve como lista |
+| Nutri-Score | Letra |
+| Grupo NOVA | Número del 1 al 4 |
+| Fecha de actualización | `ExternalDataUpdatedAt`: cuándo se tomaron los datos del proveedor |
+
+`Product.UpdateExternalData(...)` valida todos los datos antes de asignar ninguno, y `Product.GetAllergenTags()` devuelve las etiquetas como lista.
+
+## Cómo se guarda un producto (`POST /api/app/product/save-from-external`)
+
+1. El cliente manda **solo el código de barras** (8 a 14 dígitos). Los datos los trae el servidor desde Open Food Facts, así que el usuario no puede inventar datos del producto.
+2. El servicio consulta al proveedor a través de `ExternalCatalogGateway`, nunca con el cliente HTTP directamente. Ahí quedan concentradas la medición de la llamada y el manejo de fallas.
+3. Según el resultado:
+   - `Found`: se guarda o se actualiza el producto y la respuesta trae `product` y `alreadyExisted`.
+   - `NotFound`, `RateLimited` o `Unavailable`: la respuesta trae el estado con `product: null` y **no se guarda nada**. Es un resultado controlado (código 200), nunca un error 500.
+4. La regla de negocio vive en `ProductManager.SaveFromExternalAsync` (capa de dominio); el servicio de aplicación solo coordina y mapea.
+
+## Decisiones
+
+- **Un código de barras, un producto.** Nunca hay dos registros con el mismo código (regla de negocio 4). Guardar el mismo código dos veces deja un solo registro y devuelve `alreadyExisted: true`. El código se recorta antes de guardar, así que un código con espacios tampoco crea un duplicado. El índice único de la base queda como respaldo.
+- **Se guarda con el código que pidió el usuario** (sin espacios), no con el que devuelve el proveedor, porque es el que identifica al producto en el catálogo interno.
+- **Si el producto ya existía,** solo se actualizan sus datos externos. Su nombre y su marca se conservan (pueden haber sido cargados a mano).
+- **Nombre faltante:** el nombre es obligatorio. Si el proveedor no lo informa, se usa el código de barras como nombre visible. No se inventa ningún nombre.
+- **Valores inválidos del proveedor se guardan como vacíos (`null`):** Nutri-Score `unknown`, grupo NOVA fuera del rango 1 a 4, y lista de alérgenos vacía cuando el producto no tiene ingredientes informados (en ese caso no se puede afirmar que no tenga alérgenos, y queda como "no verificable").
+- **Permisos:** guardar un producto externo lo puede hacer cualquier usuario autenticado, porque el catálogo es compartido (mismo permiso que crear un producto a mano). Un anónimo es rechazado y ni siquiera se consulta al proveedor. Editar y borrar productos exige el permiso de administración `TP04.Products.Manage`, porque un producto puede estar en la despensa de otros usuarios.
+
+## Un producto en uso no se puede borrar
+
+Si un producto está en la despensa de algún usuario, no se puede borrar. Antes, la base de datos lo rechazaba con una clave foránea y la API devolvía un error 500; ahora `ProductManager` lo valida antes y responde con una excepción de negocio (`TP04:Product:InUse`) con su mensaje en español e inglés. Un producto que no está en ninguna despensa se borra normalmente.
+
+## Cómo se prueba
+
+- Dominio: validación de los datos externos (válidos e inválidos) y las etiquetas de alérgenos.
+- Aplicación, con el cliente de Open Food Facts simulado (sin Internet): cada estado (`Found`, `NotFound`, `RateLimited`, `Unavailable`), guardar dos veces, código con espacios, producto ya existente, nombre faltante, validación del código y valores inválidos del proveedor.
+- Integración con SQLite: guardar y recuperar, un solo registro al guardar dos veces el mismo código, y borrar un producto en uso (rechazado) o sin uso (permitido).
+- Seguridad: un anónimo es rechazado y un usuario común puede guardar.
+
+## Límites conocidos
+
+- Un nombre del proveedor de más de 150 caracteres, o una marca de más de 100, se rechaza en el dominio y la llamada falla. Es muy raro en Open Food Facts y se dejó documentado en lugar de agregar una regla de recorte que nadie pidió.
