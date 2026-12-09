@@ -48,7 +48,8 @@ Si un producto está en la despensa de algún usuario, no se puede borrar. Antes
 
 ## Límites conocidos
 
-- Un nombre del proveedor de más de 150 caracteres, o una marca de más de 100, se rechaza en el dominio y la llamada falla. Es muy raro en Open Food Facts y se dejó documentado en lugar de agregar una regla de recorte que nadie pidió.
+- **Datos largos del proveedor:** al guardar, el nombre se recorta a 150 caracteres (si se cortó, termina en "…"), la marca a 100, y las categorías se recortan por categoría entera hasta 2000 caracteres. No se parte un emoji al recortar. Si el producto ya existía, nombre y marca no se tocan y solo se ajustan las categorías.
+- **Ingredientes, alérgenos e imagen no se recortan:** un dato cortado podría hacer que la advertencia de RF-12 diga "sin coincidencias" por error. Si superan su límite, el guardado todavía falla con `ArgumentException` (HTTP 500). Es muy raro con Open Food Facts; está previsto guardarlos como no informados (`null`), lo que da `NotVerifiable`, en el Issue #51.
 
 ## Guardar y agregar desde el detalle externo (RF-08, RF-10)
 
