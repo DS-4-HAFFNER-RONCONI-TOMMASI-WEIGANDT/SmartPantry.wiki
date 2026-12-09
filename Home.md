@@ -10,3 +10,4 @@
 - [Preferencias alimentarias (RF-03)](Preferencias-alimentarias-(RF‐03)): Alérgenos e ingredientes que vigila cada usuario, reglas de validación y endpoints.
 - [Perfil de usuario (RF-02)](Perfil-de-usuario-(RF‐02)): Nombre y correo en la pantalla de cuenta de ABP, y foto de perfil por URL.
 - [Vencimientos y advertencias en Mi despensa (RF-13, RF-15)](Vencimientos-y-advertencias-en-Mi-despensa-(RF‐13,-RF‐15)): Estado de vencimiento de cada ítem, panel de advertencias del worker y límites de actualización.
+- [Seguridad y autorización](Seguridad-y-autorizacion): Permisos de administración, catálogo compartido, datos privados y la suite de pruebas con autorización real.
