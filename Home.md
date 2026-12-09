@@ -9,3 +9,4 @@
 - [Datos externos del producto (RF-08)](Datos-externos-del-producto-(RF‐08)): Cómo se guardan en el catálogo interno los productos de Open Food Facts, qué datos se conservan y las decisiones de diseño.
 - [Preferencias alimentarias (RF-03)](Preferencias-alimentarias-(RF‐03)): Alérgenos e ingredientes que vigila cada usuario, reglas de validación y endpoints.
 - [Perfil de usuario (RF-02)](Perfil-de-usuario-(RF‐02)): Nombre y correo en la pantalla de cuenta de ABP, y foto de perfil por URL.
+* [Vencimientos y advertencias en Mi despensa (RF-13, RF-15)](URL-de-la-pagina): Estado de vencimiento de cada ítem, panel de advertencias del worker y límites de actualización.
