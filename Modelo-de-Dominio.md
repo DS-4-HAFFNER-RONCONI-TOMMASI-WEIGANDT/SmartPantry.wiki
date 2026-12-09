@@ -10,7 +10,11 @@ Consultar los ítems próximos a vencer.
 
 Eliminar una despensa completa del usuario.
 
+Guardar un producto desde el catálogo externo (Open Food Facts).
 
+Clasificar el estado de vencimiento de un ítem (sin fecha, ok, por vencer, vencido).
+
+Consultar las advertencias de vencimiento activas del usuario.
 
 ## Diagrama Conceptual de Clases
 
