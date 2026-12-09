@@ -1,4 +1,4 @@
-## Vencimientos y advertencias en Mi despensa (RF-13, RF-15, HU-04)
+# Vencimientos y advertencias en Mi despensa (RF-13, RF-15, HU-04)
 
 Mi despensa muestra qué ítems están por vencer o vencidos y las advertencias de vencimiento activas del usuario. El estado de cada ítem se calcula al consultar; las advertencias del panel son las que ya generó el worker.
 
