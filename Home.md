@@ -2,15 +2,19 @@
 
 ¡Bienvenidos a la Wiki oficial de **SmartPantry**! Este espacio documenta el diseño conceptual, la arquitectura, el modelo de dominio y las decisiones de diseño de las funcionalidades del Trabajo Práctico Integrador de la materia Desarrollo de Software (UTN FRCU).
 
-## Secciones del Sistema
-- [Modelo de dominio](./Modelo-de-dominio): Operaciones principales, diagrama conceptual de clases, Aggregates e invariantes.
-- [Arquitectura y despliegue](./Arquitectura-y-despliegue): Descripción del monolito en capas (ABP Application Layered), diagrama de componentes y diagrama de despliegue.
-- [Regla de advertencias por preferencias (RF-12)](Regla-de-advertencias-por-preferencias-(RF‐12)): Cómo se decide si un producto coincide con las preferencias, estados posibles y criterios.
-- [Datos externos del producto (RF-08)](Datos-externos-del-producto-(RF‐08)): Cómo se guardan en el catálogo interno los productos de Open Food Facts, qué datos se conservan y las decisiones de diseño.
-- [Preferencias alimentarias (RF-03)](Preferencias-alimentarias-(RF‐03)): Alérgenos e ingredientes que vigila cada usuario, reglas de validación y endpoints.
+## Diseño general y arquitectura
+
+- [Modelo de dominio](Modelo-de-Dominio): Operaciones principales, diagrama conceptual de clases, Aggregates e invariantes.
+- [Arquitectura y despliegue](Arquitectura-y-Despliegue): Descripción del monolito en capas (ABP Application Layered), diagrama de componentes y diagrama de despliegue.
+- [Seguridad y autorización](Seguridad-y-autorización): Permisos de administración, catálogo compartido, datos privados y la suite de pruebas con autorización real.
+
+## Decisiones funcionales (por requerimiento)
+
 - [Perfil de usuario (RF-02)](Perfil-de-usuario-(RF‐02)): Nombre y correo en la pantalla de cuenta de ABP, y foto de perfil por URL.
+- [Preferencias alimentarias (RF-03)](Preferencias-alimentarias-(RF‐03)): Alérgenos e ingredientes que vigila cada usuario, reglas de validación y endpoints.
+- [Datos externos del producto (RF-08)](Datos-externos-del-producto-(RF‐08)): Cómo se guardan en el catálogo interno los productos de Open Food Facts, qué datos se conservan y las decisiones de diseño.
+- [Regla de advertencias por preferencias (RF-12)](Regla-de-advertencias-por-preferencias-(RF‐12)): Cómo se decide si un producto coincide con las preferencias, estados posibles y criterios.
 - [Vencimientos y advertencias en Mi despensa (RF-13, RF-15)](Vencimientos-y-advertencias-en-Mi-despensa-(RF‐13,-RF‐15)): Estado de vencimiento de cada ítem, panel de advertencias del worker y límites de actualización.
-- [Métricas de la integración externa (HU-05)](Métricas-de-la-integración-externa-(HU‐05)): Qué se registra de cada llamada a Open Food Facts (sin datos del usuario), por qué las métricas no pueden romper la consulta y el resumen para el administrador.
-- [Seguridad y autorización](Seguridad-y-autorizacion): Permisos de administración, catálogo compartido, datos privados y la suite de pruebas con autorización real.
-- [Pantallas de administración y auditoría de productos (HU-05)](Pantallas-de-administración-y-auditoría-de-productos-(HU‐05)): Métricas y productos internos para el administrador, rango de fechas y auditoría con los campos de ABP (solo fechas).
 - [Notas privadas en Mi despensa (RF-14)](Notas-privadas-en-Mi-despensa-(RF‐14)): Notas personales por ítem de despensa con edición dedicada, aislamiento por usuario y límite de 500 caracteres.
+- [Métricas de la integración externa (HU-05)](Métricas-de-la-integración-externa-(HU‐05)): Qué se registra de cada llamada a Open Food Facts (sin datos del usuario), por qué las métricas no pueden romper la consulta y el resumen para el administrador.
+- [Pantallas de administración y auditoría de productos (HU-05)](Pantallas-de-administración-y-auditoría-de-productos-(HU‐05)): Métricas y productos internos para el administrador, rango de fechas y auditoría con los campos de ABP (solo fechas).
