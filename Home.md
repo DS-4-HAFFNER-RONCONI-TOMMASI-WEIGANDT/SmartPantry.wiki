@@ -12,3 +12,4 @@
 - [Vencimientos y advertencias en Mi despensa (RF-13, RF-15)](Vencimientos-y-advertencias-en-Mi-despensa-(RF‐13,-RF‐15)): Estado de vencimiento de cada ítem, panel de advertencias del worker y límites de actualización.
 - [Métricas de la integración externa (HU-05)](Métricas-de-la-integración-externa-(HU‐05)): Qué se registra de cada llamada a Open Food Facts (sin datos del usuario), por qué las métricas no pueden romper la consulta y el resumen para el administrador.
 - [Seguridad y autorización](Seguridad-y-autorizacion): Permisos de administración, catálogo compartido, datos privados y la suite de pruebas con autorización real.
+- [Pantallas de administración y auditoría de productos (HU-05)](Pantallas-de-administración-y-auditoría-de-productos-(HU‐05)): Métricas y productos internos para el administrador, rango de fechas y auditoría con los campos de ABP (solo fechas).
