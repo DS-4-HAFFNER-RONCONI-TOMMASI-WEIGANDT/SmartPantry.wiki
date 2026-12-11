@@ -1,4 +1,3 @@
-
 Esta página documenta cómo se guardan en el catálogo interno los productos que se encuentran en Open Food Facts, y las decisiones de diseño que se tomaron.
 
 ## Qué se guarda
@@ -32,7 +31,7 @@ Además de código de barras, nombre y marca, cada producto puede guardar estos 
 - **Se guarda con el código que pidió el usuario** (sin espacios), no con el que devuelve el proveedor, porque es el que identifica al producto en el catálogo interno.
 - **Si el producto ya existía,** solo se actualizan sus datos externos. Su nombre y su marca se conservan (pueden haber sido cargados a mano).
 - **Nombre faltante:** el nombre es obligatorio. Si el proveedor no lo informa, se usa el código de barras como nombre visible. No se inventa ningún nombre.
-- **Valores inválidos del proveedor se guardan como vacíos (`null`):** Nutri-Score `unknown`, grupo NOVA fuera del rango 1 a 4, y lista de alérgenos vacía cuando el producto no tiene ingredientes informados (en ese caso no se puede afirmar que no tenga alérgenos, y queda como "no verificable").
+- **Valores inválidos del proveedor se guardan como vacíos (`null`):** Nutri-Score `unknown`, grupo NOVA fuera del rango 1 a 4, y lista de alérgenos vacía cuando el producto no tiene ingredientes informados (en ese caso no se puede afirmar que no tenga alérgenos, y queda como "no verificable"). Lo mismo pasa con ingredientes, alérgenos e imagen que superan su largo máximo (ver Límites conocidos).
 - **Permisos:** guardar un producto externo lo puede hacer cualquier usuario autenticado, porque el catálogo es compartido (mismo permiso que crear un producto a mano). Un anónimo es rechazado y ni siquiera se consulta al proveedor. Editar y borrar productos exige el permiso de administración `TP04.Products.Manage`, porque un producto puede estar en la despensa de otros usuarios.
 
 ## Un producto en uso no se puede borrar
@@ -43,13 +42,14 @@ Si un producto está en la despensa de algún usuario, no se puede borrar. Antes
 
 - Dominio: validación de los datos externos (válidos e inválidos) y las etiquetas de alérgenos.
 - Aplicación, con el cliente de Open Food Facts simulado (sin Internet): cada estado (`Found`, `NotFound`, `RateLimited`, `Unavailable`), guardar dos veces, código con espacios, producto ya existente, nombre faltante, validación del código y valores inválidos del proveedor.
+- Datos fuera de límite: ingredientes, alérgenos e imagen demasiado largos se guardan como no informados (cada uno por separado y los tres a la vez), un producto ya guardado conserva sus datos válidos, y la advertencia de preferencias da "no verificable".
 - Integración con SQLite: guardar y recuperar, un solo registro al guardar dos veces el mismo código, y borrar un producto en uso (rechazado) o sin uso (permitido).
 - Seguridad: un anónimo es rechazado y un usuario común puede guardar.
 
 ## Límites conocidos
 
 - **Datos largos del proveedor:** al guardar, el nombre se recorta a 150 caracteres (si se cortó, termina en "…"), la marca a 100, y las categorías se recortan por categoría entera hasta 2000 caracteres. No se parte un emoji al recortar. Si el producto ya existía, nombre y marca no se tocan y solo se ajustan las categorías.
-Ingredientes (10000 caracteres), alérgenos (1000 caracteres unidos con coma) y URL de imagen (2048 caracteres) no se recortan: si el proveedor supera el límite, el dato se guarda como no informado (null) y el producto se guarda igual. La advertencia de preferencias da "no verificable". Si el producto ya estaba guardado, se conserva el dato anterior.
+- **Ingredientes, alérgenos e imagen fuera de límite:** no se recortan (ingredientes 10000 caracteres, alérgenos 1000 unidos con coma, URL de imagen 2048), porque un dato cortado podría hacer que la advertencia de preferencias diga "sin coincidencias" por error. Si el proveedor supera el límite, el dato se guarda como no informado (`null`) y el producto se guarda igual. La advertencia da "no verificable". Si el producto ya estaba guardado, se conserva el dato anterior.
 
 ## Guardar y agregar desde el detalle externo (RF-08, RF-10)
 
