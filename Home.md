@@ -19,4 +19,12 @@
 - [Notas privadas en Mi despensa (RF-14)](Notas-privadas-en-Mi-despensa-(RF‐14)): Notas personales por ítem de despensa con edición dedicada, aislamiento por usuario y límite de 500 caracteres.
 - [Métricas de la integración externa (HU-05)](Métricas-de-la-integración-externa-(HU‐05)): Qué se registra de cada llamada a Open Food Facts (sin datos del usuario), por qué las métricas no pueden romper la consulta y el resumen para el administrador.
 - [Pantallas de administración y auditoría de productos (HU-05)](Pantallas-de-administración-y-auditoría-de-productos-(HU‐05)): Métricas y productos internos para el administrador, rango de fechas y auditoría con los campos de ABP (solo fechas).
-- [Catálogo externo](Catálogo-externo): consulta a Open Food Facts por código y por texto, detalle del producto y registro de llamadas.
+
+## Catálogo externo (Open Food Facts)
+
+- [Catálogo externo](Catálogo-externo): Índice de la integración con Open Food Facts, con el Issue y el PR de cada parte.
+- [Detalle por código](Detalle-por-código): Consulta por código de barras, detalle completo del producto y registro de cada llamada (RF-05, RF-07, RF-09).
+- [Pantalla de detalle](Pantalla-de-detalle): Pantalla del producto externo, datos faltantes como "No disponible" y leyenda de la fuente (RF-07, RF-09).
+- [Búsqueda por texto](Búsqueda-por-texto): Búsqueda paginada por nombre con Search-a-licious (RF-06).
+- [Búsqueda e inicio](Búsqueda-e-inicio): Pantalla de búsqueda con un solo campo para código o texto, y página de inicio (RF-05, RF-06).
+- [Ajuste - Pie en celulares](Ajuste---Pie-en-celulares): Corrección del pie que tapaba el contenido en pantallas de 375 px.
