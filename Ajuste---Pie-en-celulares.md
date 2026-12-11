@@ -1,34 +1,22 @@
 # Ajuste - Pie de página en pantallas de celular
 
-| | |
-|---|---|
-| **Issue** | #55 |
-| **Pull Request** | #56 |
-| **Requerimientos** | Regla de negocio 1 (leyenda visible en todas las pantallas) |
-| **Responsable** | Camilo Tommasi |
-| **Commit** | `624e37f` |
+Corrige la visualización del pie de página en pantallas móviles de 375 px para garantizar que la leyenda de atribución a Open Food Facts y el aviso informativo permanezcan siempre visibles sin tapar el contenido de las vistas (Regla de negocio 1).
 
-## Problema
+## Dónde está
 
-El pie de la aplicación (agregado en #38) tapaba el contenido de todas las pantallas en
-celulares de 375 px. Lo detectó un compañero en Mis preferencias y en Mi foto de perfil.
+- **Componente:** `footer.component.ts` (`angular/src/app/footer/`).
 
-## Causa
+## Problema y causa
 
-El tema LeptonX deja la barra inferior fija (`position: fixed`) y flotando a 72 px del borde
-en pantallas de hasta 767 px, y el contenido no reserva espacio para ella.
+En pantallas de hasta 767 px de ancho (como móviles de 375 px), el tema LeptonX posiciona la barra inferior de forma fija (`position: fixed`) a 72 px del borde inferior sin reservar margen en el contenedor principal, provocando que el pie quedara superpuesto sobre botones y formularios en vistas como **Mis preferencias**, **Mi foto de perfil** y el detalle de producto.
 
-## Solución y por qué
+## Decisiones
 
-En esos anchos el pie pasa a formar parte de la página (`position: static`), queda al final
-del contenido y apila sus textos en una columna. En pantallas más anchas no cambia.
+- **Flujo estático en pantallas pequeñas (`position: static`):** en resoluciones de hasta 767 px, el pie pasa a ubicarse al final del flujo natural del documento y apila sus textos en una sola columna; en pantallas de escritorio conserva su comportamiento habitual.
+- **Estilos encapsulados en el componente:** el ajuste se aplicó exclusivamente dentro de `footer.component.ts` sin alterar hojas de estilo globales, evitando efectos secundarios sobre otras pantallas.
 
-Se resolvió con estilos del propio componente del pie (`footer.component.ts`) y **no** con
-estilos globales, para no pisar trabajo de otras funcionalidades.
+## Cómo se prueba
 
-## Cómo se probó
-
-- Prueba manual a 375 px en Mis preferencias, Mi foto de perfil y el detalle de producto: el
-  pie queda al final y no tapa contenido.
-- Prueba manual en pantalla ancha: sin cambios.
-- `yarn build` y `yarn test` en verde.
+- **Prueba manual en navegador (375 px):** verificación en **Mis preferencias**, **Mi foto de perfil** y **Detalle de producto**, confirmando que el pie queda al final del contenido sin superponerse ni generar scroll horizontal.
+- **Prueba manual en escritorio:** verificación de que el pie mantiene su diseño original.
+- **Compilación y pruebas automatizadas:** `yarn build` y `yarn test` en verde.
