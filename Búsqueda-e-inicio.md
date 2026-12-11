@@ -1,4 +1,4 @@
-# F1-4 - Pantalla de búsqueda y página de inicio
+# Pantalla de búsqueda y página de inicio
 
 | | |
 |---|---|
@@ -17,8 +17,8 @@ aplicación tenga una página de inicio propia de SmartPantry.
 
 - **Pantalla** `/products/search` (con `authGuard`) y entrada de menú "Buscar productos"
   después de Inicio.
-- **Un solo campo:** con 8 a 14 dígitos abre el detalle del producto por código (pantalla de
-  F1-2); con cualquier otro texto hace una búsqueda paginada con `ListService`.
+- **Un solo campo:** con 8 a 14 dígitos abre el detalle del producto por código (pantalla del
+  #38); con cualquier otro texto hace una búsqueda paginada con `ListService`.
 - **Busca solo al apretar Buscar o Enter**, nunca con cada tecla, y no llama al servidor con
   texto vacío o de menos de 2 caracteres.
 - **Estados:** inicial, carga, error con Reintentar, vacío, resultados, límite de solicitudes
@@ -30,7 +30,7 @@ aplicación tenga una página de inicio propia de SmartPantry.
 
 ## Decisiones y por qué
 
-- **Ajuste en el contrato de F1-3 (`a9b81dc`).** Al regenerar los proxies, TypeScript
+- **Ajuste en el contrato de la búsqueda por texto (#43) (`a9b81dc`).** Al regenerar los proxies, TypeScript
   rechazaba el DTO de la búsqueda (error TS2430). `ExternalProductTextSearchDto` vuelve a
   declarar `MaxResultCount` para limitarlo de 1 a 50, y el generador de proxies marca como
   opcional (`?`) todo campo sin `[Required]`, mientras que la clase base de ABP en Angular
@@ -42,9 +42,9 @@ aplicación tenga una página de inicio propia de SmartPantry.
   miles y Open Food Facts limita las búsquedas.
 - **Orden del menú:** Mi despensa pasa de 2 a 3 para que "Buscar productos" quede segundo.
   Preferencias y Foto de perfil siguen en 4 y 5, sin números repetidos.
-- **Se integró `main` antes de abrir el PR** (había cambios de otros frentes en `es.json`,
+- **Se integró `main` antes de abrir el PR** (había cambios de otras funcionalidades en `es.json`,
   `en.json` y `generate-proxy.json`) y se regeneraron los proxies para que incluyan la
-  búsqueda junto con los servicios de los demás frentes.
+  búsqueda junto con los servicios de las demás funcionalidades.
 
 ## Cómo se probó
 
