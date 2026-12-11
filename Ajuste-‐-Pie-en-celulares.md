@@ -10,7 +10,7 @@
 
 ## Problema
 
-El pie de la aplicación (agregado en F1-2) tapaba el contenido de todas las pantallas en
+El pie de la aplicación (agregado en #38) tapaba el contenido de todas las pantallas en
 celulares de 375 px. Lo detectó un compañero en Mis preferencias y en Mi foto de perfil.
 
 ## Causa
@@ -24,7 +24,7 @@ En esos anchos el pie pasa a formar parte de la página (`position: static`), qu
 del contenido y apila sus textos en una columna. En pantallas más anchas no cambia.
 
 Se resolvió con estilos del propio componente del pie (`footer.component.ts`) y **no** con
-estilos globales, para no pisar trabajo de otros frentes.
+estilos globales, para no pisar trabajo de otras funcionalidades.
 
 ## Cómo se probó
 
