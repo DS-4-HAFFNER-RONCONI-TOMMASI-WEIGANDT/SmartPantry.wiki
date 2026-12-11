@@ -1,3 +1,5 @@
+# Datos externos del producto (RF-08)
+
 Esta página documenta cómo se guardan en el catálogo interno los productos que se encuentran en Open Food Facts, y las decisiones de diseño que se tomaron.
 
 ## Qué se guarda
