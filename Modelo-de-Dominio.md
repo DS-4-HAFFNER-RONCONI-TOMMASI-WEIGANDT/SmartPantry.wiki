@@ -8,11 +8,15 @@ Agregar un ítem específico a la despensa del usuario.
 
 Registrar el consumo de un ítem (marcarlo como consumido).
 
+Guardar o quitar la nota privada de un ítem.
+
 Consultar los ítems próximos a vencer.
 
 Clasificar el estado de vencimiento de un ítem (sin fecha, ok, por vencer, vencido).
 
 Consultar las advertencias de vencimiento activas del usuario.
+
+Consultar las métricas de la integración externa (administrador).
 
 ## Diagrama Conceptual de Clases
 
@@ -29,6 +33,7 @@ classDiagram
         +DateOnly ExpirationDate
         +decimal Quantity
         +string Unit
+        +string Note
     }
 
     class PantryWarning {
@@ -67,6 +72,16 @@ classDiagram
         +string ProfilePhotoUrl
     }
 
+    %% Sin relaciones a propósito: no guarda usuario, producto ni texto buscado (regla de negocio 5)
+    class ExternalApiCallLog {
+        <<Entity>>
+        +Guid Id
+        +DateTime OccurredAt
+        +ExternalCallOperation Operation
+        +ExternalCallOutcome Outcome
+        +int DurationMs
+    }
+
     class ProductManager {
         <<DomainService>>
     }
@@ -92,14 +107,13 @@ Se identificaron tres Domain Services:
 - **ExpirationWarningManager** decide qué advertencias de vencimiento hay que crear a partir de los ítems de la despensa (lo usa el worker).
 - **PreferenceWarningEvaluator** compara las preferencias de un usuario con los datos de un producto. No guarda nada: se calcula en cada consulta.
 
+`ExternalApiCallLog` es una entidad aislada: registra cada llamada a Open Food Facts (operación, resultado, duración y momento) sin referencias a usuarios ni productos, para cumplir la regla de negocio 5. La escribe `ExternalCallRecorder` y la lee el resumen de métricas del administrador. Hereda de `Entity<Guid>` y no de `AuditedAggregateRoot` para que ABP no guarde automáticamente quién hizo la búsqueda.
+
 ## Invariantes
 1. El valor numérico de una cantidad no puede ser negativo.
 2. Un ítem activo no puede estar duplicado para el mismo usuario si tiene exactamente el mismo producto y la misma fecha de vencimiento; sus cantidades deben sumarse.
 3. Solamente el usuario propietario puede modificar los ítems de su despensa.
 4. No puede haber dos productos con el mismo código de barras.
-
-
-
 
 
 
