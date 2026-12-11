@@ -1,4 +1,4 @@
-# F1-3 - Búsqueda por texto con Search-a-licious
+# Búsqueda por texto con Search-a-licious
 
 | | |
 |---|---|
@@ -31,7 +31,7 @@ El endpoint es `POST /api/app/external-product-search/search`. La página se cal
 - **Cliente propio con su `AddHttpClient`** y la opción `OpenFoodFacts:SearchBaseUrl`,
   porque el buscador es otro servicio (otra URL base) y no la API de productos.
 - **La búsqueda no se agregó al `ExternalCatalogGateway`**, para no cambiar su constructor,
-  que ya usa el Frente 2. Se reutilizan sus funciones de normalización.
+  que ya usan el guardado y la despensa. Se reutilizan sus funciones de normalización.
 - **El endpoint es `POST`**, porque ABP publica como `POST` los métodos que no empiezan con
   `Get` (`SearchAsync`).
 - **Hallazgo en la prueba manual contra el servicio real.** La guía suponía una forma de
