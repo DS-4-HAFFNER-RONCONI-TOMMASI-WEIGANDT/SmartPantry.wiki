@@ -1,3 +1,4 @@
+# Decisiones del grupo
 Resumen de las interpretaciones y decisiones del grupo. El detalle está en la página de cada funcionalidad.
 
 | Tema | Qué se decidió | Por qué | Detalle |
