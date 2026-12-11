@@ -1,4 +1,4 @@
-# F1-2 - Pantalla de detalle de producto externo y leyenda
+# Pantalla de detalle de producto externo y leyenda
 
 | | |
 |---|---|
@@ -27,7 +27,7 @@ es consejo médico.
   Facts y el aviso médico, en todas las pantallas.
 - **Textos** en español e inglés (22 claves nuevas).
 - **Dos contenedores vacíos y señalizados** (`detail-actions-slot` y `detail-warning-slot`)
-  para que los Frentes 2 y 3 agreguen sus botones y su advertencia sin tocar el resto.
+  para que el guardado, la despensa y las advertencias agreguen sus botones y su advertencia sin tocar el resto.
 
 ## Decisiones y por qué
 
