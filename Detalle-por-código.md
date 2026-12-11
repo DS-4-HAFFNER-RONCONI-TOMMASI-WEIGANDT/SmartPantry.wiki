@@ -1,63 +1,41 @@
-# Detalle completo por código y registro de llamadas
+# Detalle completo por código y registro de llamadas (RF-05, RF-07, RF-09)
 
-| | |
-|---|---|
-| **Issue** | #36 |
-| **Pull Request** | #37 |
-| **Requerimientos** | RF-05, RF-07, RF-09, HU-05 |
-| **Responsable** | Camilo Tommasi |
-| **Commits** | `3ed8882`, `88224d7`, `749bcff` |
+Permite consultar un producto en la API v3 de Open Food Facts a partir de su código de barras, obtener sus datos nutricionales y de composición (RF-07), informar explícitamente qué campos no fueron provistos (RF-09) y registrar cada llamada externa (HU-05).
 
-## Objetivo
+## Dónde está
 
-La consulta por código de barras (TP07) solo traía nombre, marca e imagen. Este Issue la
-completa con los datos de RF-07 (categorías, ingredientes, alérgenos, Nutri-Score y NOVA),
-informa cada dato faltante (RF-09) y registra cada llamada a Open Food Facts.
+- **Contratos:** `ExternalProductLookupResultDto` y `IExternalProductLookupAppService` (`Application.Contracts`), con contratos propios desacoplados del JSON del proveedor.
+- **Cliente HTTP:** `OpenFoodFactsProductCatalogClient` y `OpenFoodFactsProductResponse` (`HttpApi.Host`), encargados de consultar la API v3 y traducir la respuesta al DTO interno (priorizando ingredientes en español).
+- **Aplicación:** `ExternalCatalogLookup`, `ExternalCatalogGateway` y `ExternalProductLookupAppService` (`Application`).
+- **Endpoint:** `GET /api/app/external-product-lookup/by-barcode`.
 
-## Qué se implementó
+**Seguridad:** `ExternalProductLookupAppService` exige `[Authorize]`. Si no hay sesión activa responde 401 y ni siquiera consulta al proveedor externo.
 
-| Capa | Archivo | Qué hace |
-|---|---|---|
-| HttpApi.Host | `OpenFoodFactsProductCatalogClient`, `OpenFoodFactsProductResponse` | Pide los campos a la API v3 y traduce el JSON al DTO interno. Prefiere los ingredientes en español |
-| Application | `ExternalCatalogLookup`, `ExternalCatalogGateway` | Llama al cliente, convierte las fallas en estados, normaliza los datos y registra la llamada |
-| Application | `ExternalProductLookupAppService` | Autoriza (`[Authorize]`), usa el gateway y arma el DTO con `MissingFields` |
-| Contracts | `ExternalProductLookupResultDto` | Resultado propio de la API (no es el JSON del proveedor) |
+## Reglas y criterios
 
-## Decisiones y por qué
+- **Formato del código de barras:** debe tener entre 8 y 14 dígitos numéricos. Si no cumple el patrón, el DTO lo rechaza antes de llamar a Open Food Facts.
+- **Estados posibles:** la consulta devuelve siempre un resultado controlado (`Found`, `NotFound`, `RateLimited` o `Unavailable`) junto con `MissingFields` indicando qué propiedades no llegaron.
+- **Criterio de alérgenos:**
+  - Lista con etiquetas: se informan los alérgenos detectados.
+  - Lista vacía cuando el producto tiene ingredientes: se devuelve lista vacía ("no se detectaron alérgenos").
+  - Lista vacía sin ingredientes, o propiedad ausente: se devuelve `null` ("no informado"), ya que Open Food Facts infiere los alérgenos a partir de los ingredientes y sin ellos no se puede verificar.
+- **Nutri-Score y grupo NOVA:** solo se aceptan letras de la `a` a la `e` y grupos del `1` al `4`; cualquier otro valor (como `"unknown"`) se convierte en `null`.
 
-- **Criterio de alérgenos.** Lista con etiquetas: se informa. Lista vacía y el producto
-  tiene ingredientes: lista vacía, es decir "no se detectaron alérgenos". Lista vacía sin
-  ingredientes, o ausente: `null`, es decir "no informado". Open Food Facts calcula los
-  alérgenos a partir de los ingredientes, por eso sin ingredientes no se puede afirmar nada.
-- **La validación vive en el gateway** (Nutri-Score solo de la a a la e, NOVA solo de 1 a 4;
-  lo demás queda en `null`). Así se puede probar con mocks, sin Internet. El cliente HTTP
-  solo traduce el formato del proveedor.
-- **El gateway está en Application y no en el Host**, porque mide, decide estados y
-  normaliza: eso es lógica de la aplicación.
-- **Si el registro de la llamada falla, la consulta igual responde.** El registro no puede
-  tumbar una consulta del usuario.
-- **Duración** medida con `DateTime.UtcNow` antes y después de la llamada.
-- Los métodos del gateway son `virtual` para poder simularlo en las pruebas de otras funcionalidades.
+## Decisiones
 
-## Cómo se probó
+- **La validación y normalización viven en `ExternalCatalogGateway` (Application) y no en el Host:** el cliente HTTP solo traduce el formato del proveedor; el gateway concentra la lógica de estados, normalización y medición, lo que permite probar todo con mocks sin depender de Internet.
+- **El registro de llamadas no puede interrumpir la consulta:** si falla el guardado de la métrica, el servicio igual devuelve el producto al usuario.
+- **Medición de latencia y simulación:** la duración se mide con `DateTime.UtcNow` antes y después de la llamada externa, y los métodos del gateway son `virtual` para poder simularlos en pruebas de otras funcionalidades.
 
-- **Pruebas unitarias con mocks** (`ExternalCatalogGateway_Tests`,
-  `ExternalProductLookupAppService_Tests`): producto completo, cada campo faltante,
-  Nutri-Score y NOVA inválidos, alérgenos con y sin ingredientes, una llamada registrada por
-  estado y consulta que responde aunque falle el registro. La suite pasó de 180 a **211
-  pruebas en verde**.
+## Cómo se prueba
+
+- **Pruebas unitarias con mocks (`ExternalCatalogGateway_Tests`, `ExternalProductLookupAppService_Tests`):** producto completo, cada campo faltante, Nutri-Score y NOVA inválidos, alérgenos con y sin ingredientes, registro de una llamada por cada estado y respuesta exitosa aunque falle el registro.
 - **Prueba manual en Swagger:**
-
-| Condición | Resultado |
-|---|---|
-| `3017620422003` (Nutella) | 200, `Found`, con los datos de RF-07 |
-| `0000000000000` | 200, `NotFound`, sin datos |
-| `abc` | Rechazado por el patrón del DTO (8 a 14 dígitos); no se llama al proveedor |
-| Sin sesión | 401 |
-| Cada consulta | Línea de log `Llamada externa BarcodeLookup: Success en 256 ms` |
-
-Las capturas están en la sección Evidencia del PR #37.
+  - `3017620422003` (Nutella): responde 200 con estado `Found` y datos completos de RF-07.
+  - `0000000000000`: responde 200 con estado `NotFound` sin inventar datos.
+  - `abc`: rechazado por validación del DTO sin llamar al proveedor.
+  - Sin sesión: responde 401.
 
 ## Limitaciones conocidas
 
-- Las métricas se escriben en el log. Guardarlas en base de datos se hizo después, en #35.
+- Inicialmente las métricas de llamadas se escribían únicamente en el log de aplicación; la persistencia en base de datos para consultarlas desde administración se incorporó luego en `ExternalApiCallLog`.
