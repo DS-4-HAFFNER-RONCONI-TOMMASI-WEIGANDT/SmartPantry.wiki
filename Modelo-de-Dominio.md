@@ -1,3 +1,5 @@
+# Modelo de dominio
+
 Operaciones principales del sistema:
 
 Registrar un nuevo producto en el catálogo base.
