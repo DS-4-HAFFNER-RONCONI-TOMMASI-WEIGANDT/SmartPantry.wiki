@@ -26,7 +26,7 @@ Cada ítem de despensa (`PantryItem`) incorpora el campo opcional `Note` (`strin
 ## Decisiones de interfaz y usabilidad
 
 - **Separación de flujos de edición:** La nota privada se gestiona desde una acción dedicada (*"Nota"* / *"Editar nota"*) mediante un modal propio, separada del modal de edición de cantidad y fecha de vencimiento (RF-11) para evitar sobrescribir datos por error y permitir dejar notas en ítems ya consumidos.
-- **Vista compacta y vista completa:** En el listado de **Mi despensa**, si el ítem tiene nota, se muestra una vista previa truncada para no deformar la tabla ni generar desborde horizontal en móvil (375 px), y al abrir el modal se visualiza y edita el texto completo con contador de caracteres.
+- **Vista compacta y vista completa:** En el listado de **Mi despensa**, si el ítem tiene nota, se muestra la insignia *"Con nota"* para no deformar la tarjeta ni generar desborde horizontal en móvil (375 px). El texto completo se ve y se edita en el modal, con contador de caracteres.
 - **Sin acoplamiento a otras advertencias:** La nota es estrictamente personal y no altera el cálculo de vencimientos (RF-13 / RF-15) ni la evaluación de preferencias alimentarias (RF-12).
 
 ## Cómo se prueba
