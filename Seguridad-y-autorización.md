@@ -76,12 +76,14 @@ Implementado en #67. Se usan las pantallas y el servicio de Identity de ABP, que
 
 ## Cobertura de pruebas
 
-La guía pide 70 % de líneas con pruebas unitarias. Medición del #67:
+La guía pide 70 % de líneas con pruebas unitarias. Medición final (11/12/2026):
 
 | Medición | Cobertura | Líneas cubiertas / válidas |
 |---|---|---|
-| Unitarias | 76,3 % | 1039 / 1362 |
-| Total (unitarias + integración) | 96,8 % | 1318 / 1362 |
+| Unitarias | 85,7 % | 1217 / 1420 |
+| Total (unitarias + integración) | 96,9 % | 1376 / 1420 |
+
+Los comandos para repetirla están en el [README](https://github.com/DS-4-HAFFNER-RONCONI-TOMMASI-WEIGANDT/SmartPantry#cobertura).
 
 **Qué se cuenta**
 - **Unitarias:** `TP04.Domain.Tests` y `TP04.Application.Tests`. No usan base de datos: los repositorios se simulan con NSubstitute.
@@ -90,8 +92,8 @@ La guía pide 70 % de líneas con pruebas unitarias. Medición del #67:
 **Qué se mide.** El código propio de `TP04.Domain` y `TP04.Application`. `CodeCoverage.runsettings` excluye DTOs, migraciones, código generado, configuración y arranque, y Books/Authors, que son el ejemplo de la plantilla de ABP.
 
 **Qué se prueba solo con integración y por qué**
-- **`IntegrationMetricsAppService`:** casi toda su lógica es una consulta que agrupa, cuenta y promedia. Lo importante es que Entity Framework la traduzca bien a SQL, y eso un mock no lo comprueba. Además, la consulta devuelve un tipo anónimo, difícil de simular.
-- **Listado de `PantryItemAppService`:** une ítems con productos, ordena y pagina en la base, también con un tipo anónimo. El resto de las operaciones sí tiene pruebas unitarias.
-- **`ProductAppService`, `UserPreferenceAppService` y `PantryWarningAppService`:** ya tenían pruebas con SQLite. No se repitieron como unitarias porque se había superado el 70 %.
+- **`IntegrationMetricsAppService`:** casi toda su lógica es una consulta que agrupa, cuenta y promedia. Lo importante es que Entity Framework la traduzca bien a SQL, y eso un mock no lo comprueba.
+- **Listado de `PantryItemAppService`:** une ítems con productos, ordena y pagina en la base. El resto de las operaciones sí tiene pruebas unitarias.
+- **`PantryWarningAppService`:** su lógica también es una consulta que une tablas.
 
 **Limitación.** `ExpirationWarningWorker` no tiene cobertura porque está desactivado en las pruebas. La regla que ejecuta está en `ExpirationWarningManager`, que sí está probada.
