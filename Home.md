@@ -18,4 +18,4 @@
 - [Notas privadas en Mi despensa (RF-14)](Notas-privadas-en-Mi-despensa-(RF‐14)): Notas personales por ítem de despensa con edición dedicada, aislamiento por usuario y límite de 500 caracteres.
 - [Métricas de la integración externa (HU-05)](Métricas-de-la-integración-externa-(HU‐05)): Qué se registra de cada llamada a Open Food Facts (sin datos del usuario), por qué las métricas no pueden romper la consulta y el resumen para el administrador.
 - [Pantallas de administración y auditoría de productos (HU-05)](Pantallas-de-administración-y-auditoría-de-productos-(HU‐05)): Métricas y productos internos para el administrador, rango de fechas y auditoría con los campos de ABP (solo fechas).
-- [Catálogo externo]: consulta a Open Food Facts por código y por texto, detalle del producto y registro de llamadas.
+- [Frente 1 - Catálogo externo](Frente-1---Catálogo-externo): consulta a Open Food Facts por código y por texto, detalle del producto y registro de llamadas.
