@@ -6,7 +6,7 @@
 
 - [Modelo de dominio](Modelo-de-Dominio): Operaciones principales, diagrama conceptual de clases, Aggregates e invariantes.
 - [Arquitectura y despliegue](Arquitectura-y-Despliegue): Descripción del monolito en capas (ABP Application Layered), diagrama de componentes y diagrama de despliegue.
-- [Seguridad y autorización](Seguridad-y-autorización): Permisos de administración, catálogo compartido, datos privados y la suite de pruebas con autorización real.
+- [Seguridad y autorización](Seguridad-y-autorización): Permisos de administración, catálogo compartido, datos privados, administración de usuarios (RF-04), pruebas con autorización real y cobertura.
 
 ## Decisiones funcionales (por requerimiento)
 
