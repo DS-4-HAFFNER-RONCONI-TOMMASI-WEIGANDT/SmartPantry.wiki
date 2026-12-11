@@ -1,3 +1,5 @@
+# Notas privadas en Mi despensa (RF-14, HU-06)
+
 Esta página documenta cómo funcionan las notas privadas sobre los ítems de **Mi despensa** y las decisiones de diseño adoptadas para cumplir con **RF-14** (Historia de usuario **HU-06**) y la **Regla de negocio 3**.
 
 ## Dónde está
