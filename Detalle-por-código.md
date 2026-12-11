@@ -1,4 +1,4 @@
-# F1-1 - Detalle completo por código y registro de llamadas
+# Detalle completo por código y registro de llamadas
 
 | | |
 |---|---|
@@ -37,7 +37,7 @@ informa cada dato faltante (RF-09) y registra cada llamada a Open Food Facts.
 - **Si el registro de la llamada falla, la consulta igual responde.** El registro no puede
   tumbar una consulta del usuario.
 - **Duración** medida con `DateTime.UtcNow` antes y después de la llamada.
-- Los métodos del gateway son `virtual` para poder simularlo en las pruebas de otros frentes.
+- Los métodos del gateway son `virtual` para poder simularlo en las pruebas de otras funcionalidades.
 
 ## Cómo se probó
 
@@ -60,4 +60,4 @@ Las capturas están en la sección Evidencia del PR #37.
 
 ## Limitaciones conocidas
 
-- Las métricas se escriben en el log. Guardarlas en base de datos es tarea del Frente 4.
+- Las métricas se escriben en el log. Guardarlas en base de datos se hizo después, en #35.
