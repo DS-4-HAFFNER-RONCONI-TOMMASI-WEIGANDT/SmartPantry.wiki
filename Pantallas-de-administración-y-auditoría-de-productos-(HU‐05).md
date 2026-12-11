@@ -1,24 +1,39 @@
-Implementado en #65 (PR #66).
+# Pantallas de administración y auditoría de productos (HU-05)
 
-**Qué ve el administrador.** Dos pantallas en el menú Administración, solo de lectura:
-- **Métricas de integración** (`/admin/metrics`): llamadas a Open Food Facts por operación (código de barras y texto), con total, encontrados, no encontrados, límite de solicitudes, proveedor no disponible y duración promedio. Usa el resumen de [Métricas de la integración externa (HU-05)](Métricas-de-la-integración-externa-(HU‐05)).
-- **Productos internos** (`/admin/products`): lista paginada de los productos guardados, con sus datos externos y "No disponible" para lo que falta (RF-09). No permite editar ni borrar.
+El administrador consulta, desde el menú Administración, las métricas de la integración con Open Food Facts y los productos internos con su auditoría. Las dos pantallas son solo de lectura. Implementado en #65 (PR #66).
 
-**Permisos.** Cada entrada del menú tiene `requiredPolicy` (`TP04.IntegrationMetrics` y `TP04.Products.Manage`), y las rutas usan `authGuard` + `permissionGuard`, que toma el permiso de la entrada del menú. Ocultar el menú no es seguridad: el backend responde 403 a un usuario sin el permiso. El listado de productos sigue disponible por API para cualquier usuario autenticado (catálogo compartido); editar y borrar siguen protegidos con `TP04.Products.Manage`.
+## Dónde está
+- **Frontend:** `angular/src/app/admin/integration-metrics` (**Métricas de integración**, `/admin/metrics`) y `angular/src/app/admin/products` (**Productos internos**, `/admin/products`).
+- **Menú y rutas:** `route.provider.ts` y `app.routes.ts`.
+- **Backend:** sin cambios. Usa `IntegrationMetricsAppService` y `ProductAppService`, que ya existían.
+- Sin migración y sin cambios de contrato.
 
-**Rango de las métricas.** Se elige entre opciones fijas: últimos 7 (por defecto), 30 o 90 días, en lugar de dos calendarios "Desde/Hasta". Así siempre se respeta el máximo de 90 días del servidor y se evitan conversiones de zona horaria. La pantalla manda "desde" y "hasta" calculados en el mismo instante; si mandara solo "desde", el servidor completaría "hasta" unos milisegundos después, el rango de 90 días se pasaría del máximo y respondería 400.
+## Endpoints que usa
+| Pantalla | Endpoint | Permiso |
+|---|---|---|
+| Métricas de integración | `GET /api/app/integration-metrics/summary` | `TP04.IntegrationMetrics` |
+| Productos internos | `GET /api/app/product` | Cualquier usuario autenticado (catálogo compartido) |
 
-**Auditoría de productos internos.** La especificación dice que el administrador "consulta métricas de integración, auditoría y productos internos". Como auditoría se usan los campos que ABP ya guarda en cada entidad: `Product` hereda de `AuditedAggregateRoot` y ABP completa solo `CreationTime` y `LastModificationTime` (los configura `ConfigureByConvention()`). Cada producto muestra "Creado" y "Última modificación", y la lista se puede ordenar por esas fechas. El orden se manda al servidor en `sorting`, porque ordenar en Angular solo acomodaría la página visible.
+**Seguridad:** cada entrada del menú tiene `requiredPolicy` (`TP04.IntegrationMetrics` y `TP04.Products.Manage`), y las rutas usan `authGuard` + `permissionGuard`, que toma el permiso de la entrada del menú. Ocultar el menú no es seguridad: el backend responde 403 a un usuario sin el permiso. Editar y borrar productos siguen protegidos con `TP04.Products.Manage`.
 
-**Por qué así**
-- Los datos ya existían: no hizo falta cambiar el backend, los contratos ni la base.
-- Se muestran solo las fechas: `ProductDto` trae el Id del usuario (`CreatorId`, `LastModifierId`) y no su nombre, y resolverlo requería un método nuevo en el backend.
-- No se usa el módulo de registros de auditoría de ABP (`IAuditLogRepository`): no forma parte del material de la materia y supera lo que se necesita.
+## Pantallas
+- **Métricas de integración:** total de llamadas y, por operación (código de barras y texto), éxitos, no encontrados, límite de solicitudes, no disponibles y duración promedio. Período: últimos 7 (por defecto), 30 o 90 días. El detalle del registro está en [Métricas de la integración externa (HU-05)](Métricas-de-la-integración-externa-(HU‐05)).
+- **Productos internos:** lista paginada de los productos guardados, con sus datos externos, "No disponible" para lo que falta (RF-09) y las fechas "Creado" y "Última modificación". Se puede ordenar por esas fechas. No permite editar ni borrar.
+- Las dos tienen estados de carga, error con "Reintentar", vacío y resultados. Textos en es y en.
 
-**Limitaciones**
+## Decisiones
+- **Rango fijo de 7, 30 o 90 días** en lugar de dos calendarios: siempre respeta el máximo de 90 días del servidor y evita conversiones de zona horaria. La pantalla manda "desde" y "hasta" calculados en el mismo instante; si mandara solo "desde", el servidor completaría "hasta" unos milisegundos después y el rango de 90 días se pasaría del máximo (400).
+- **Auditoría con los campos de ABP:** la especificación pide que el administrador consulte "auditoría y productos internos". `Product` hereda de `AuditedAggregateRoot` y ABP completa solo `CreationTime` y `LastModificationTime`, así que no hizo falta cambiar el backend ni la base.
+- **Solo fechas, sin usuario:** `ProductDto` trae el Id (`CreatorId`, `LastModifierId`) y no el nombre; mostrarlo requería un método nuevo en el backend.
+- **Sin el módulo de registros de auditoría de ABP** (`IAuditLogRepository`): no forma parte del material de la materia y supera lo que se necesita.
+- **Orden en el servidor:** se manda en `sorting`, porque ordenar en Angular solo acomodaría la página visible.
+- **Tarjetas en vez de tabla:** la pantalla de productos es usable a 375 px.
+
+## Cómo se prueba
+- Frontend: carga, error, vacío, cambio de período y orden (`integration-metrics.component.spec.ts`, `admin-products.component.spec.ts`).
+- Seguridad: las pruebas de `IntegrationMetricsAuthorization_Tests` (403 para un usuario común) siguen valiendo, porque la pantalla usa el mismo endpoint.
+- Manual: con admin, abrir las dos pantallas; editar un producto por API (`PUT /api/app/product/{id}`) y ordenar por "Modificados más recientemente": aparece primero. Con un usuario común, las entradas no aparecen y `/admin/metrics` muestra 403.
+
+## Límites conocidos
 - Se ve solo la última modificación, no el historial de cambios.
 - Un producto borrado no deja rastro en la pantalla, porque el borrado es físico.
-
-**Diseño.** Los productos se muestran como tarjetas y no como tabla, para que la pantalla sea usable a 375 px. Las dos pantallas tienen los estados de carga, error con "Reintentar", vacío y resultados.
-
-**Cómo verificarlo.** Con admin, abrir Administración → Métricas de integración y Productos internos; editar un producto por API (`PUT /api/app/product/{id}`) y ordenar por "Modificados más recientemente": aparece primero. Con un usuario común, las entradas no aparecen y `GET /api/app/integration-metrics/summary` responde 403. Las pruebas están en `integration-metrics.component.spec.ts` y `admin-products.component.spec.ts`.
